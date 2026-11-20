@@ -7,15 +7,25 @@ extends CanvasLayer
 @onready var game_over: Control = %GameOver
 @onready var load_button: Button = %LoadButton
 @onready var quit_button: Button = %QuitButton
+@onready var gold_count_label: Label = %GoldCountLabel
+
+@onready var boss_hp: Control = %BossHP
+@onready var boss_hp_bar: ProgressBar = %BossHPBar
+@onready var boss_hp_highlight: ProgressBar = %BossHPHighlight
+@onready var boss_name: Label = %BossName
+@onready var boss_hp_animation_player: AnimationPlayer = %BossHPAnimationPlayer
+
+var boss_hp_tween : Tween
 
 
 
 func _ready() -> void:
 	Messages.player_health_changed.connect( update_health_bar )
-	
+	boss_hp.visible = false
 	game_over.visible = false
 	load_button.pressed.connect( _on_load_pressed )
 	quit_button.pressed.connect( _on_quit_pressed )
+	Messages.gold_changed.connect( _on_gold_changed )
 	pass
 
 
@@ -56,6 +66,40 @@ func clear_game_over() -> void:
 	pass
 
 
+func show_boss_hp( _n : String ) -> void:
+	boss_hp_bar.value = 1.0
+	boss_hp_highlight.value = 1.0
+	boss_name.text = _n
+	boss_hp_animation_player.play( "show" )
+	pass
+
+
+func update_boss_hp( hp : float, max_hp : float ) -> void:
+	var new_value : float = hp / max_hp
+	boss_hp_bar.value = new_value
+	tween_hp_highlight( new_value )
+	pass
+
+
+func tween_hp_highlight( target_value : float ) -> void:
+	if boss_hp_tween:
+		boss_hp_tween.kill()
+	
+	boss_hp_tween = create_tween()
+	boss_hp_tween.set_ease( Tween.EASE_OUT )
+	boss_hp_tween.set_trans( Tween.TRANS_EXPO )
+	boss_hp_tween.tween_interval( 0.5 )
+	boss_hp_tween.tween_property( boss_hp_highlight, "value", target_value, 0.5 )
+	
+	pass
+
+
+func hide_boss_hp() -> void:
+	boss_hp_animation_player.play( "hide" )
+	pass
+
+
+
 func _on_load_pressed() -> void:
 	SaveManager.load_game( SaveManager.current_slot )
 	clear_game_over()
@@ -66,4 +110,9 @@ func _on_load_pressed() -> void:
 func _on_quit_pressed() -> void:
 	SceneManager.transition_scene( "res://tile_screen/title_screen.tscn", "", Vector2.ZERO, "up" )
 	clear_game_over()
+	pass
+
+
+func _on_gold_changed( amount : int ) -> void:
+	gold_count_label.text = str( amount )
 	pass

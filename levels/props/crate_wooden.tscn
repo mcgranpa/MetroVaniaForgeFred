@@ -7,12 +7,26 @@
 [ext_resource type="Resource" uid="uid://d3ro3ca8qycyr" path="res://00_global/visual_effects/hit_particle_settings/hit_wood_large.tres" id="5_1ga2j"]
 [ext_resource type="Script" uid="uid://ptbycb4ueu2v" path="res://general/scripts/damage_area.gd" id="6_11c3n"]
 [ext_resource type="Texture2D" uid="uid://dpm5huqp2lu0n" path="res://general/sprites/props_destructible.png" id="7_eo4gh"]
+[ext_resource type="Script" uid="uid://bjjllxinpp7su" path="res://general/scripts/loot_dropper.gd" id="8_jy6sd"]
+[ext_resource type="Script" uid="uid://b3r5v2b120jt3" path="res://general/scripts/loot_data.gd" id="9_pfiku"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h1jm5"]
 size = Vector2(40, 34)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6ng2w"]
 size = Vector2(37, 30)
+
+[sub_resource type="Resource" id="Resource_1ga2j"]
+script = ExtResource("9_pfiku")
+item = "uid://ildvsvsow7ol"
+drop_chance = 0.1
+metadata/_custom_type_script = "uid://b3r5v2b120jt3"
+
+[sub_resource type="Resource" id="Resource_jy6sd"]
+script = ExtResource("9_pfiku")
+item = "uid://b50adg1xbh0dl"
+maximum = 10
+metadata/_custom_type_script = "uid://b3r5v2b120jt3"
 
 [node name="Crate" type="Node2D" unique_id=1998292560]
 script = ExtResource("1_6ng2w")
@@ -21,6 +35,7 @@ destroy_particles = Array[ExtResource("2_fpmn4")]([ExtResource("3_jy6sd"), ExtRe
 metadata/_custom_type_script = "uid://cl8wby0ke5808"
 
 [node name="DamageArea" type="Area2D" parent="." unique_id=2009276778]
+visible = false
 collision_layer = 64
 collision_mask = 0
 script = ExtResource("6_11c3n")
@@ -37,8 +52,16 @@ region_enabled = true
 region_rect = Rect2(53, 28, 39, 35)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=888316102]
+visible = false
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1883707847]
 position = Vector2(0.5, 2)
 shape = SubResource("RectangleShape2D_6ng2w")
+
+[node name="LootDropper" type="Marker2D" parent="." unique_id=1321187738]
+visible = false
+position = Vector2(0, -12)
+script = ExtResource("8_jy6sd")
+items = Array[ExtResource("9_pfiku")]([SubResource("Resource_1ga2j"), SubResource("Resource_jy6sd")])
+metadata/_custom_type_script = "uid://bjjllxinpp7su"

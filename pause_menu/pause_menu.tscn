@@ -114,9 +114,9 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -162.0
+offset_left = -223.0
 offset_top = -7.5
-offset_right = -11.0
+offset_right = -72.0
 offset_bottom = 7.5
 grow_horizontal = 0
 grow_vertical = 2
@@ -149,10 +149,10 @@ color = Color(0, 0, 0, 1)
 
 [node name="Map" type="Control" parent="Control/PauseScreen" unique_id=794272389]
 anchors_preset = 0
-offset_left = 111.00001
-offset_top = 6.0
-offset_right = 474.0
-offset_bottom = 189.0
+offset_left = 149.0
+offset_top = 16.0
+offset_right = 423.0
+offset_bottom = 169.0
 
 [node name="PlayerIndicator" type="Control" parent="Control/PauseScreen/Map" unique_id=1154412634]
 unique_name_in_owner = true
@@ -181,6 +181,7 @@ offset_right = 84.99999
 offset_bottom = 79.0
 linked_scene = "uid://cilmdg5tpbdkk"
 entrances_right = Array[float]([2.6])
+indicator_offset = Vector2(-32, -32)
 
 [node name="MapNode2" parent="Control/PauseScreen/Map" unique_id=433507934 instance=ExtResource("2_rd7dy")]
 modulate = Color(0.3816359, 0.5678866, 0.30261686, 1)
@@ -190,21 +191,48 @@ offset_top = 71.0
 offset_right = 114.99999
 offset_bottom = 79.0
 linked_scene = "uid://cc0jawhlxy1go"
+entrances_top = Array[float]([24.0])
 entrances_right = Array[float]([3.0])
 entrances_bottom = Array[float]([4.0])
 entrances_left = Array[float]([3.0])
+indicator_offset = Vector2(-64, -16)
+
+[node name="MapNode8" parent="Control/PauseScreen/Map" unique_id=1761382240 instance=ExtResource("2_rd7dy")]
+modulate = Color(0.3816359, 0.5678866, 0.30261686, 1)
+layout_mode = 0
+offset_left = 107.99999
+offset_top = 58.0
+offset_right = 135.0
+offset_bottom = 70.0
+linked_scene = "uid://dy11m215u1jxk"
+entrances_right = Array[float]([7.0])
+entrances_bottom = Array[float]([2.4])
+indicator_offset = Vector2(-64, -192)
+
+[node name="MapNode9" parent="Control/PauseScreen/Map" unique_id=326334047 instance=ExtResource("2_rd7dy")]
+modulate = Color(1, 0.4539644, 0.6145909, 1)
+layout_mode = 0
+offset_left = 136.0
+offset_top = 58.0
+offset_right = 148.0
+offset_bottom = 70.0
+linked_scene = "uid://upoihj35fhjm"
+entrances_right = Array[float]([7.0, 2.0])
+entrances_left = Array[float]([7.0])
+indicator_offset = Vector2(0, -224)
 
 [node name="MapNode6" parent="Control/PauseScreen/Map" unique_id=692458514 instance=ExtResource("2_rd7dy")]
 modulate = Color(0.29698074, 0.47198722, 0.6357732, 1)
 layout_mode = 0
 offset_left = 129.0
-offset_top = 81.0
+offset_top = 80.0
 offset_right = 141.0
 offset_bottom = 88.0
 linked_scene = "uid://c7umtu0v6m50e"
 entrances_top = Array[float]([7.0])
-entrances_right = Array[float]([2.0])
-entrances_left = Array[float]([2.0])
+entrances_right = Array[float]([3.0])
+entrances_left = Array[float]([3.0])
+indicator_offset = Vector2(0, -64)
 
 [node name="MapNode7" parent="Control/PauseScreen/Map" unique_id=2003412899 instance=ExtResource("2_rd7dy")]
 modulate = Color(0.29698074, 0.47198722, 0.6357732, 1)
@@ -217,6 +245,63 @@ linked_scene = "uid://w3ekm2hic5fx"
 entrances_right = Array[float]([2.0])
 entrances_bottom = Array[float]([7.2])
 entrances_left = Array[float]([2.0])
+
+[node name="MapNode10" parent="Control/PauseScreen/Map" unique_id=887254100 instance=ExtResource("2_rd7dy")]
+modulate = Color(0.29698074, 0.47198722, 0.6357732, 1)
+layout_mode = 0
+offset_left = 158.99998
+offset_top = 72.0
+offset_right = 183.99998
+offset_bottom = 79.0
+linked_scene = "uid://tfl1c2dpktxi"
+entrances_top = Array[float]([16.8])
+entrances_bottom = Array[float]([16.8])
+entrances_left = Array[float]([2.0])
+
+[node name="MapNode11" parent="Control/PauseScreen/Map" unique_id=584600022 instance=ExtResource("2_rd7dy")]
+modulate = Color(0.29698074, 0.47198722, 0.6357732, 1)
+layout_mode = 0
+offset_left = 167.99998
+offset_top = 99.0
+offset_right = 184.99998
+offset_bottom = 106.0
+linked_scene = "uid://b8wsbjl30fhgj"
+entrances_left = Array[float]([2.0])
+
+[node name="MapNode14" parent="Control/PauseScreen/Map" unique_id=627894563 instance=ExtResource("2_rd7dy")]
+modulate = Color(0.29698074, 0.47198722, 0.6357732, 1)
+layout_mode = 0
+offset_left = 167.99998
+offset_top = 80.0
+offset_right = 183.99998
+offset_bottom = 88.0
+linked_scene = "uid://dhuqvyl37pccs"
+entrances_top = Array[float]([8.0])
+entrances_left = Array[float]([3.0])
+indicator_offset = Vector2(0, -32)
+
+[node name="MapNode13" parent="Control/PauseScreen/Map" unique_id=1496936943 instance=ExtResource("2_rd7dy")]
+modulate = Color(0.29698074, 0.47198722, 0.6357732, 1)
+layout_mode = 0
+offset_left = 141.99998
+offset_top = 80.0
+offset_right = 166.99998
+offset_bottom = 107.0
+linked_scene = "uid://dr54fpbv70w44"
+entrances_right = Array[float]([2.6, 21.0])
+entrances_left = Array[float]([2.6, 13.0])
+
+[node name="MapNode12" parent="Control/PauseScreen/Map" unique_id=281246360 instance=ExtResource("2_rd7dy")]
+modulate = Color(1, 0.4539644, 0.6145909, 1)
+layout_mode = 0
+offset_left = 128.99998
+offset_top = 89.0
+offset_right = 140.99998
+offset_bottom = 98.0
+linked_scene = "uid://c0ahvdh8facom"
+entrances_right = Array[float]([4.0])
+entrances_left = Array[float]([4.0])
+indicator_offset = Vector2(0, -64)
 
 [node name="MapNode4" parent="Control/PauseScreen/Map" unique_id=704860012 instance=ExtResource("2_rd7dy")]
 modulate = Color(1, 0.4539644, 0.6145909, 1)
@@ -235,10 +320,11 @@ layout_mode = 0
 offset_left = 116.0
 offset_top = 80.0
 offset_right = 128.0
-offset_bottom = 99.0
+offset_bottom = 98.0
 linked_scene = "uid://gvtn1bdnbeiu"
-entrances_right = Array[float]([3.0, 8.6, 13.4])
+entrances_right = Array[float]([3.0, 13.0])
 entrances_left = Array[float]([3.0])
+indicator_offset = Vector2(-64, -16)
 
 [node name="MapNode3" parent="Control/PauseScreen/Map" unique_id=1131482819 instance=ExtResource("2_rd7dy")]
 modulate = Color(0.29698074, 0.47198722, 0.6357732, 1)
@@ -250,6 +336,102 @@ offset_bottom = 88.0
 linked_scene = "uid://buhwrv3w1537k"
 entrances_top = Array[float]([4.0])
 entrances_right = Array[float]([3.0])
+indicator_offset = Vector2(-64, -16)
+
+[node name="MapNode15" parent="Control/PauseScreen/Map" unique_id=1940203606 instance=ExtResource("2_rd7dy")]
+modulate = Color(0.45681673, 0.3735661, 0.6841424, 1)
+layout_mode = 0
+offset_left = 171.0
+offset_top = 32.0
+offset_right = 183.0
+offset_bottom = 71.0
+linked_scene = "uid://bmp2a4yhn3pmd"
+entrances_right = Array[float]([22.6, 6.0])
+entrances_bottom = Array[float]([4.8])
+entrances_left = Array[float]([2.6, 33.8, 13.0])
+
+[node name="MapNode21" parent="Control/PauseScreen/Map" unique_id=1198877858 instance=ExtResource("2_rd7dy")]
+modulate = Color(0.45681673, 0.3735661, 0.6841424, 1)
+layout_mode = 0
+offset_left = 145.0
+offset_top = 21.0
+offset_right = 157.0
+offset_bottom = 53.0
+linked_scene = "uid://bbsy28s74ab3d"
+entrances_right = Array[float]([2.6, 11.4])
+entrances_bottom = Array[float]([6.4])
+
+[node name="MapNode16" parent="Control/PauseScreen/Map" unique_id=10202314 instance=ExtResource("2_rd7dy")]
+modulate = Color(0.45681673, 0.3735661, 0.6841424, 1)
+layout_mode = 0
+offset_left = 149.0
+offset_top = 54.0
+offset_right = 170.0
+offset_bottom = 71.0
+linked_scene = "uid://nxl81hqghi0h"
+entrances_top = Array[float]([2.4, 14.4])
+entrances_right = Array[float]([12.0])
+entrances_left = Array[float]([11.4, 5.8])
+indicator_offset = Vector2(0, -64)
+
+[node name="MapNode17" parent="Control/PauseScreen/Map" unique_id=749076378 instance=ExtResource("2_rd7dy")]
+modulate = Color(0.45681673, 0.3735661, 0.6841424, 1)
+layout_mode = 0
+offset_left = 158.0
+offset_top = 43.0
+offset_right = 170.0
+offset_bottom = 53.0
+linked_scene = "uid://cck5rj87ri5et"
+entrances_right = Array[float]([2.0])
+entrances_bottom = Array[float]([4.8])
+indicator_offset = Vector2(0, -64)
+
+[node name="MapNode20" parent="Control/PauseScreen/Map" unique_id=76795879 instance=ExtResource("2_rd7dy")]
+modulate = Color(0.45681673, 0.3735661, 0.6841424, 1)
+layout_mode = 0
+offset_left = 158.0
+offset_top = 30.0
+offset_right = 170.0
+offset_bottom = 42.0
+linked_scene = "uid://c04xayc0w0gma"
+entrances_right = Array[float]([5.0])
+entrances_left = Array[float]([2.0])
+indicator_offset = Vector2(0, -64)
+
+[node name="MapNode19" parent="Control/PauseScreen/Map" unique_id=215025763 instance=ExtResource("2_rd7dy")]
+modulate = Color(1, 0.4539644, 0.6145909, 1)
+layout_mode = 0
+offset_left = 158.0
+offset_top = 21.0
+offset_right = 170.0
+offset_bottom = 29.0
+linked_scene = "uid://6pcoi0nmedfq"
+entrances_right = Array[float]([3.0])
+entrances_left = Array[float]([3.0])
+indicator_offset = Vector2(0, -32)
+
+[node name="MapNode22" parent="Control/PauseScreen/Map" unique_id=1173382680 instance=ExtResource("2_rd7dy")]
+modulate = Color(1, 0.4539644, 0.6145909, 1)
+layout_mode = 0
+offset_left = 190.0
+offset_top = 21.0
+offset_right = 202.0
+offset_bottom = 29.0
+linked_scene = "uid://xe5ysxgfhn12"
+entrances_left = Array[float]([3.0])
+indicator_offset = Vector2(0, -32)
+
+[node name="MapNode18" parent="Control/PauseScreen/Map" unique_id=291990524 instance=ExtResource("2_rd7dy")]
+modulate = Color(0.45681673, 0.3735661, 0.6841424, 1)
+layout_mode = 0
+offset_left = 171.0
+offset_top = 21.0
+offset_right = 185.0
+offset_bottom = 29.0
+linked_scene = "uid://ducevlmc8s8pw"
+entrances_right = Array[float]([3.4])
+entrances_left = Array[float]([3.4])
+indicator_offset = Vector2(0, -64)
 
 [node name="Label" type="Label" parent="Control/PauseScreen" unique_id=1424302658]
 layout_mode = 0
@@ -269,6 +451,7 @@ text = "Map"
 
 [node name="SystemMenuButton" type="Button" parent="Control/PauseScreen" unique_id=303577742]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

@@ -12,4 +12,4 @@ func _ready() -> void:
 	ability_double_jump.visible = player.double_jump
 	ability_ground_slam.visible = player.ground_slam
 	ability_morph.visible = player.morph_roll
-	pass # Replace with function body.
+	pass

@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://c1xqdxqgx86s4"]
+
+[ext_resource type="Script" uid="uid://d4hs7sq7ckiwg" path="res://bosses/nega_pink_box_hero/scripts/npbh_energy_wave.gd" id="1_0eepr"]
+[ext_resource type="Texture2D" uid="uid://buf5liyu6n0xv" path="res://bosses/nega_pink_box_hero/sprites/pink_box_effects.png" id="2_1bkhb"]
+[ext_resource type="Script" uid="uid://dsybrsdmt85s7" path="res://general/scripts/hazard_area.gd" id="3_ylnaf"]
+
+[sub_resource type="Animation" id="Animation_m7kcu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [9]
+}
+
+[sub_resource type="Animation" id="Animation_cuca5"]
+resource_name = "default"
+length = 0.1333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [9, 10, 11, 12]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s1p3p"]
+_data = {
+&"RESET": SubResource("Animation_m7kcu"),
+&"default": SubResource("Animation_cuca5")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_126ht"]
+size = Vector2(32, 130)
+
+[sub_resource type="Gradient" id="Gradient_cuca5"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_126ht"]
+gradient = SubResource("Gradient_cuca5")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="NpbhEnergyWave" type="Node2D" unique_id=353032429]
+z_index = 1
+script = ExtResource("1_0eepr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2129890240]
+position = Vector2(-51, -64)
+texture = ExtResource("2_1bkhb")
+hframes = 5
+vframes = 3
+frame = 9
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2033088146]
+libraries/ = SubResource("AnimationLibrary_s1p3p")
+autoplay = &"default"
+
+[node name="HazardArea" type="Area2D" parent="." unique_id=1952435946]
+visible = false
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("3_ylnaf")
+damage = 5.0
+metadata/_custom_type_script = "uid://dsybrsdmt85s7"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HazardArea" unique_id=143415305]
+position = Vector2(-6, -55)
+shape = SubResource("RectangleShape2D_126ht")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=234845458]
+position = Vector2(-4, -55)
+scale = Vector2(1.9531251, 1.9531251)
+color = Color(1, 0.015686275, 0.34117648, 1)
+texture = SubResource("GradientTexture2D_126ht")

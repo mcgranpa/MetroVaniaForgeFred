@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dpm5huqp2lu0n" path="res://general/sprites/props_destructible.png" id="2_jfbdl"]
 [ext_resource type="Script" uid="uid://ptbycb4ueu2v" path="res://general/scripts/damage_area.gd" id="3_qitiv"]
 [ext_resource type="Resource" uid="uid://d148cbaa4hl20" path="res://00_global/visual_effects/hit_particle_settings/hit_wood_medium.tres" id="4_qiu83"]
+[ext_resource type="Script" uid="uid://dpgocncx1onug" path="res://general/scripts/damage_modulate.gd" id="7_7nlhi"]
 [ext_resource type="AudioStream" uid="uid://brhlig7gcdnh0" path="res://general/audio/hit.wav" id="7_dr2jp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4jtec"]
@@ -52,3 +53,8 @@ metadata/_custom_type_script = "uid://ptbycb4ueu2v"
 position = Vector2(0, -32.5)
 shape = SubResource("RectangleShape2D_dr2jp")
 debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="DamageModulate" type="Node" parent="." unique_id=952580300]
+script = ExtResource("7_7nlhi")
+color = Color(4.5, 1.5453014, 0.50000006, 1)
+metadata/_custom_type_script = "uid://dpgocncx1onug"

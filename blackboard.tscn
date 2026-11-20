@@ -195,87 +195,65 @@ theme_override_font_sizes/font_size = 12
 text = "( clean/familiar )"
 horizontal_alignment = 1
 
-[node name="FSM2" type="Label" parent="." unique_id=806648873]
-visible = false
+[node name="3" type="Label" parent="." unique_id=806648873]
 layout_mode = 1
-offset_left = 59.0
-offset_top = 171.0
-offset_right = 170.0
-offset_bottom = 186.0
+offset_left = 90.0
+offset_top = 211.0
+offset_right = 356.0
+offset_bottom = 226.0
 theme_override_font_sizes/font_size = 16
-text = "Sensory"
-horizontal_alignment = 1
+text = "3) Create \"corrupted_spores\" scene"
 
-[node name="Label7" type="Label" parent="FSM2" unique_id=1523523086]
+[node name="Label7" type="Label" parent="3" unique_id=1523523086]
 modulate = Color(1, 1, 1, 0.5254902)
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -55.5
-offset_top = 15.0
-offset_right = 55.5
-offset_bottom = 30.0
-grow_horizontal = 2
+offset_left = 21.0
+offset_top = 17.0
+offset_right = 217.0
+offset_bottom = 44.0
 theme_override_font_sizes/font_size = 12
-text = "vision cones
-attack detection area
-audio/distance
-edge detection"
-horizontal_alignment = 1
+text = "A scene with animated spore particles,
+including a hazard area"
 
-[node name="BehaviorTree" type="Label" parent="." unique_id=1273955176]
-visible = false
+[node name="2" type="Label" parent="." unique_id=1273955176]
 layout_mode = 1
-offset_left = 270.0
-offset_top = 120.0
-offset_right = 381.0
-offset_bottom = 135.0
+offset_left = 90.0
+offset_top = 160.0
+offset_right = 350.0
+offset_bottom = 175.0
 theme_override_font_sizes/font_size = 16
-text = "Behavior Tree"
-horizontal_alignment = 1
+text = "2) Create \"corrupted_acorn\" scene"
 
-[node name="Label6" type="Label" parent="BehaviorTree" unique_id=270533920]
+[node name="Label6" type="Label" parent="2" unique_id=270533920]
 modulate = Color(1, 1, 1, 0.5254902)
 layout_mode = 1
+offset_left = 19.0
 offset_top = 15.0
-offset_right = 111.0
+offset_right = 202.0
 offset_bottom = 30.0
 theme_override_font_sizes/font_size = 12
-text = "( modular logic )"
-horizontal_alignment = 1
+text = "Acorn scene where the acorn grows
+a corrupted mushroom"
 
-[node name="Label7" type="Label" parent="BehaviorTree" unique_id=510382425]
-modulate = Color(1, 1, 1, 0.5254902)
+[node name="1" type="Label" parent="." unique_id=880468049]
 layout_mode = 1
-offset_top = 37.0
-offset_right = 174.0
-offset_bottom = 79.0
-theme_override_font_sizes/font_size = 12
-text = "Selector
-- IF hp is low -> flee
-- IF player is in range -> attack"
-
-[node name="GOAP" type="Label" parent="." unique_id=880468049]
-visible = false
-layout_mode = 1
-offset_left = 391.0
-offset_top = 118.0
-offset_right = 502.0
-offset_bottom = 133.0
+offset_left = 90.0
+offset_top = 107.0
+offset_right = 246.0
+offset_bottom = 122.0
 theme_override_font_sizes/font_size = 16
-text = "G.O.A.P."
-horizontal_alignment = 1
+text = "1) Create \"root_attack\" scene"
 
-[node name="Label6" type="Label" parent="GOAP" unique_id=57322136]
+[node name="Label6" type="Label" parent="1" unique_id=57322136]
 modulate = Color(1, 1, 1, 0.5254902)
 layout_mode = 1
+offset_left = 18.0
 offset_top = 15.0
-offset_right = 111.0
+offset_right = 121.0
 offset_bottom = 30.0
 theme_override_font_sizes/font_size = 12
-text = "( emergent )"
-horizontal_alignment = 1
+text = "Small roots that grow from the ground,
+including a hazard area"
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=21302967]
 layout_mode = 0
@@ -308,10 +286,11 @@ offset_top = -7.5
 offset_bottom = 7.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "Enemy FSM & Decision Engine"
+text = "Homework for Ep. 20"
 horizontal_alignment = 1
 
 [node name="Control" type="Control" parent="." unique_id=1696243443]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

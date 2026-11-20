@@ -19,20 +19,20 @@ func _ready() -> void:
 
 
 
-func _unhandled_key_input( event: InputEvent ) -> void:
+func _unhandled_key_input( _event: InputEvent ) -> void:
 	# DEBUG
-	if OS.is_debug_build():
-		if event is InputEventKey and event.pressed:
-			if event.keycode == KEY_F5:
-				save_game()
-			elif event.keycode == KEY_F7:
-				load_game( current_slot )
-			elif event.keycode == KEY_1:
-				current_slot = 0
-			elif event.keycode == KEY_2:
-				current_slot = 1
-			elif event.keycode == KEY_3:
-				current_slot = 2
+	#if OS.is_debug_build():
+		#if event is InputEventKey and event.pressed:
+			#if event.keycode == KEY_F5:
+				#save_game()
+			#elif event.keycode == KEY_F7:
+				#load_game( current_slot )
+			#elif event.keycode == KEY_1:
+				#current_slot = 0
+			#elif event.keycode == KEY_2:
+				#current_slot = 1
+			#elif event.keycode == KEY_3:
+				#current_slot = 2
 	pass
 
 
@@ -49,6 +49,7 @@ func create_new_game_save( slot : int ) -> void:
 		"y" : 230,
 		"hp" : 20,
 		"max_hp" : 20,
+		"gold" : 0,
 		"dash" : false,
 		"double_jump": false,
 		"ground_slam": false,
@@ -73,6 +74,7 @@ func save_game() -> void:
 		"y" : player.global_position.y,
 		"hp" : player.hp,
 		"max_hp" : player.max_hp,
+		"gold" : player.gold,
 		"dash" : player.dash,
 		"double_jump": player.double_jump,
 		"ground_slam": player.ground_slam,
@@ -111,7 +113,7 @@ func setup_player() -> void:
 	
 	player.max_hp = save_data.get( "max_hp", 20 )
 	player.hp = save_data.get( "hp", 20 )
-	
+	player.gold = save_data.get( "gold", 0 )
 	player.dash = save_data.get( "dash", false )
 	player.double_jump = save_data.get( "double_jump", false )
 	player.ground_slam = save_data.get( "ground_slam", false )

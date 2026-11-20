@@ -8,6 +8,13 @@ signal camera_shook( strength : float )
 
 
 
+# Spawn all particles on load to prevent stutter in-game
+func _ready() -> void:
+	var init_settings : HitParticleSettings = HitParticleSettings.new()
+	hit_particles( Vector2( -100, -100 ), Vector2.LEFT, init_settings )
+	pass
+
+
 # Create dust effects
 # Create new instance of a dust effect
 func _create_dust_effect( pos : Vector2 ) -> DustEffect:

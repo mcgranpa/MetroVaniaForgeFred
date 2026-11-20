@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://b3c1xq1cvkdkd"]
+[gd_scene format=3 uid="uid://b3c1xq1cvkdkd"]
 
 [ext_resource type="Texture2D" uid="uid://bdfgu14350lk5" path="res://levels/tilesets/sprites/forgotten_forest_example_tileset.png" id="1_cxyc4"]
 [ext_resource type="Script" uid="uid://5nwgpdrd1041" path="res://general/scripts/light_flicker.gd" id="2_dnf12"]
@@ -83,21 +83,21 @@ turbulence_influence_max = 0.3
 turbulence_initial_displacement_min = -19.999998
 turbulence_initial_displacement_max = 20.000002
 
-[node name="Torch" type="AnimatedSprite2D"]
+[node name="Torch" type="AnimatedSprite2D" unique_id=297789233]
 sprite_frames = SubResource("SpriteFrames_cl4he")
 autoplay = "default"
 frame_progress = 0.52740777
 offset = Vector2(0, -32)
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1125311978]
 position = Vector2(0, -29)
-energy = 0.5
+energy = 0.75
 texture = SubResource("GradientTexture2D_kkwqv")
 script = ExtResource("2_dnf12")
 flicker_intensity = 0.2
 flicker_frequency = 0.1
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=185842233]
 material = SubResource("CanvasItemMaterial_dnf12")
 position = Vector2(0, -33)
 amount = 5

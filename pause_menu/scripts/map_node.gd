@@ -13,7 +13,7 @@ const SCALE_FACTOR : float = 40
 @export var entrances_bottom : Array[ float ] = []
 @export var entrances_left : Array[ float ] = []
 
-var indicator_offset : Vector2 = Vector2.ZERO
+@export var indicator_offset : Vector2 = Vector2.ZERO
 
 @onready var label: Label = $Label
 @onready var transition_blocks: Control = %TransitionBlocks
@@ -160,10 +160,13 @@ func add_block() -> ColorRect:
 
 func display_player_location() -> void:
 	var player : Player = get_tree().get_first_node_in_group( "Player" )
-	var i : Control = %PlayerIndicator
+	
 	var pos : Vector2 = position
 	pos += (( player.global_position - indicator_offset ) / SCALE_FACTOR )
-	var clamp : Vector2 = Vector2( 2, 2 )
-	pos = pos.clamp( position + clamp, position + size - clamp )
+	
+	var _clamp : Vector2 = Vector2( 2, 2 )
+	pos = pos.clamp( position + _clamp, position + size - _clamp )
+	
+	var i : Control = %PlayerIndicator
 	i.position = pos
 	pass

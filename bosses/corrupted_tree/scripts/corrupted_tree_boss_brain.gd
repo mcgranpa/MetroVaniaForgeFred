@@ -1,0 +1,62 @@
+extends Node
+
+const BOOM = preload("uid://1otf7wdc8oip")
+
+
+@export var hp : float = 30.0
+var max_hp : float
+
+@onready var anim: AnimationPlayer = $"../AnimationPlayer"
+@onready var boss_battle_orchestrator: BossBattleOrchestrator = $".."
+@onready var damage_area: DamageArea = $"../DamageArea"
+@onready var exit_blocker: StaticBody2D = %ExitBlocker
+@onready var hand_sprite: Sprite2D = %HandSprite
+@onready var arm_grab_sprite: Sprite2D = %ArmGrabSprite
+
+
+
+func _ready() -> void:
+	max_hp = hp
+	
+	damage_area.damage_taken.connect( _on_damage_taken )
+	
+	boss_battle_orchestrator.battle_started.connect( _on_battle_started )
+	anim.animation_finished.connect( _on_animation_finished )
+	pass
+
+
+
+func _on_battle_started() -> void:
+	anim.play( "battle_start" )
+	pass
+
+
+
+func _on_animation_finished( a : String ) -> void:
+	if a == "battle_start":
+		anim.play( "idle" )
+		# QUEUE SOME ATTACKS
+	elif a == "defeat":
+		exit_blocker.queue_free()
+		boss_battle_orchestrator.end_boss_battle()
+	pass
+
+
+
+func _on_damage_taken( a : AttackArea ) -> void:
+	hp -= a.damage
+	
+	if hp <= 0:
+		damage_area.queue_free()
+		anim.play( "defeat" )
+		pass
+	
+	PlayerHud.update_boss_hp( hp, max_hp )
+	pass
+
+
+
+func shake_screen( magnitude : float = 10.0 ) -> void:
+	VisualEffects.camera_shake( magnitude )
+	Audio.play_spatial_sound( BOOM, hand_sprite.global_position, true, false, 1.0 )
+	pass

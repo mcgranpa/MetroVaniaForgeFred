@@ -135,3 +135,8 @@ func _update_face_left() -> void:
 		if c is Sprite2D:
 			c.flip_h = face_left_on_start
 	pass
+
+
+func play_audio( audio : AudioStream ) -> void:
+	Audio.play_spatial_sound( audio, global_position )
+	pass

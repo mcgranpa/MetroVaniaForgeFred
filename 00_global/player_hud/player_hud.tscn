@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://evu8scigiprw" path="res://00_global/player_hud/health_bar_frame.png" id="1_hv14i"]
 [ext_resource type="Script" uid="uid://bwm71goo4gm1t" path="res://00_global/player_hud/player_hud.gd" id="1_vb1bs"]
 [ext_resource type="Resource" uid="uid://b04r0mjwn3x0r" path="res://00_global/visual_effects/hit_particle_settings/hit_magic_blue.tres" id="3_26715"]
+[ext_resource type="Texture2D" uid="uid://c74mti5ht3aof" path="res://general/coin/coin.png" id="4_tdgrf"]
+[ext_resource type="FontFile" uid="uid://67cawouxwkbr" path="res://general/fonts/m5x7.ttf" id="5_4jtec"]
 
 [sub_resource type="Gradient" id="Gradient_vb1bs"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
@@ -34,6 +36,169 @@ func _on_pressed() -> void:
 	player.ground_slam = !player.ground_slam
 	pass
 "
+
+[sub_resource type="Animation" id="Animation_4jtec"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_maesk"]
+resource_name = "default"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.20000002, 0.23333335, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u06p2"]
+_data = {
+&"RESET": SubResource("Animation_4jtec"),
+&"default": SubResource("Animation_maesk")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u06p2"]
+bg_color = Color(0, 0, 0, 0.95686275)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tmqe5"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4jtec"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_maesk"]
+bg_color = Color(0.7254902, 0.2784314, 0.2784314, 1)
+
+[sub_resource type="Animation" id="Animation_u06p2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 270)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%BossName:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_tmqe5"]
+resource_name = "hide"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector2(0, 270), Vector2(0, 315)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_6ue33"]
+resource_name = "show"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector2(0, 315), Vector2(0, 270)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%BossName:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6ue33"]
+_data = {
+&"RESET": SubResource("Animation_u06p2"),
+&"hide": SubResource("Animation_tmqe5"),
+&"show": SubResource("Animation_6ue33")
+}
 
 [node name="PlayerHud" type="CanvasLayer" unique_id=140021007]
 process_mode = 3
@@ -157,3 +322,117 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "quit to title"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1285871887]
+layout_mode = 0
+offset_left = 436.0
+offset_top = 10.0
+offset_right = 476.0
+offset_bottom = 23.0
+
+[node name="Control" type="Control" parent="Control/HBoxContainer" unique_id=962988035]
+custom_minimum_size = Vector2(6, 6)
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/HBoxContainer/Control" unique_id=720742520]
+position = Vector2(1, 8)
+texture = ExtResource("4_tdgrf")
+hframes = 8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/HBoxContainer/Control" unique_id=393241713]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_u06p2")
+autoplay = &"default"
+
+[node name="GoldCountLabel" type="Label" parent="Control/HBoxContainer" unique_id=2023865652]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("5_4jtec")
+text = "00"
+
+[node name="BossHP" type="Control" parent="Control" unique_id=192055437]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BossHPHighlight" type="ProgressBar" parent="Control/BossHP" unique_id=700427008]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -20.0
+offset_right = 180.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_u06p2")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tmqe5")
+max_value = 1.0
+step = 0.001
+value = 0.6
+show_percentage = false
+
+[node name="BossHPBar" type="ProgressBar" parent="Control/BossHP" unique_id=1013749679]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -20.0
+offset_right = 180.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_4jtec")
+theme_override_styles/fill = SubResource("StyleBoxFlat_maesk")
+max_value = 1.0
+value = 0.5
+show_percentage = false
+
+[node name="BossName" type="Label" parent="Control/BossHP" unique_id=816068726]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -35.0
+offset_right = 180.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.95686275, 0.9254902, 0.85882354, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_outline_size = 4
+theme_override_fonts/font = ExtResource("5_4jtec")
+text = "Boss Name"
+horizontal_alignment = 1
+visible_characters_behavior = 1
+
+[node name="BossHPAnimationPlayer" type="AnimationPlayer" parent="Control/BossHP" unique_id=832859205]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_6ue33")

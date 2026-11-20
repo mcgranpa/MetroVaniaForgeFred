@@ -22,6 +22,7 @@ signal damage_taken
 #region /// export variables
 @export var move_speed : float = 150
 @export var max_fall_velocity : float = 600.0
+@export var test_all_abilities : bool = false
 #endregion
 
 
@@ -44,6 +45,11 @@ var max_hp : float = 20 :
 		max_hp = value
 		Messages.player_health_changed.emit( hp, max_hp )
 
+var gold : int = 0 :
+	set( value ):
+		gold = value
+		Messages.gold_changed.emit( gold )
+
 var dash : bool = false
 var dash_count : int = 0
 var double_jump : bool = false
@@ -57,6 +63,7 @@ var can_interact : bool = false
 var direction : Vector2 = Vector2.ZERO
 var gravity : float = 980
 var gravity_mulitplier : float = 1.0
+var recoil : Vector2 = Vector2.ZERO
 #endregion
 
 
@@ -70,7 +77,14 @@ func _ready() -> void:
 	Messages.back_to_title_screen.connect( queue_free )
 	Messages.input_hint_changed.connect( _on_input_hint_changed )
 	damage_area.damage_taken.connect( _on_damage_taken )
+	attack_area.damage_dealt.connect( _on_damage_dealt )
 	hp = max_hp
+	if OS.is_debug_build():
+		if test_all_abilities:
+			dash = true
+			double_jump = true
+			morph_roll = true
+			ground_slam = true
 	pass
 
 
@@ -118,6 +132,10 @@ func _physics_process( _delta: float ) -> void:
 	velocity.y = clampf( velocity.y, -1000.0, max_fall_velocity )
 	move_and_slide()
 	change_state( current_state.physics_process( _delta ) )
+	# Add recoil velocity
+	velocity += recoil
+	# Reduce recoil velocity
+	recoil = recoil.lerp( Vector2.ZERO, 1.0 - exp( _delta * -50 ) )
 	pass
 
 
@@ -203,6 +221,11 @@ func _on_damage_taken( a : AttackArea ) -> void:
 		return
 	hp -= a.damage
 	damage_taken.emit()
+	pass
+
+
+func _on_damage_dealt( dir : Vector2 ) -> void:
+	recoil = dir.normalized() * Vector2( 500, 0 ) * -1
 	pass
 
 

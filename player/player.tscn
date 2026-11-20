@@ -366,7 +366,7 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ebec5"]
-size = Vector2(67, 22)
+size = Vector2(67, 34)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7qer"]
 size = Vector2(34, 58)
@@ -377,6 +377,7 @@ collision_layer = 16
 collision_mask = 3
 floor_constant_speed = true
 script = ExtResource("1_oul6g")
+test_all_abilities = true
 
 [node name="States" type="Node" parent="." unique_id=1624748434]
 
@@ -435,6 +436,7 @@ script = ExtResource("12_x7c3f")
 [node name="AttackSprite2D" type="Sprite2D" parent="Sprite2D" unique_id=543247485]
 unique_name_in_owner = true
 visible = false
+modulate = Color(1.1438694, 1.353256, 1.29044, 1)
 position = Vector2(24, 24)
 texture = ExtResource("8_ebec5")
 hframes = 8
@@ -511,7 +513,6 @@ frame = 7
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=2025012196]
 unique_name_in_owner = true
-visible = false
 position = Vector2(0, -29)
 collision_layer = 0
 collision_mask = 96
@@ -519,7 +520,7 @@ script = ExtResource("11_2ieo8")
 metadata/_custom_type_script = "uid://6elvigpr616e"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=809673639]
-position = Vector2(33.5, 0)
+position = Vector2(33.5, 3)
 shape = SubResource("RectangleShape2D_ebec5")
 debug_color = Color(1, 0, 0.04934883, 0.41960785)
 

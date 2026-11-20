@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://b5ocnhao51hfa" path="res://general/audio/ability_crack.wav" id="3_xxigd"]
 [ext_resource type="AudioStream" uid="uid://usax86yn7b3x" path="res://general/audio/ability_acquire.wav" id="4_q7t65"]
 [ext_resource type="Script" uid="uid://ptbycb4ueu2v" path="res://general/scripts/damage_area.gd" id="5_dxffq"]
+[ext_resource type="Script" uid="uid://5nwgpdrd1041" path="res://general/scripts/light_flicker.gd" id="8_q7t65"]
 
 [sub_resource type="Animation" id="Animation_1ggl3"]
 length = 0.001
@@ -230,10 +231,21 @@ metadata/_custom_type_script = "uid://c07gr7xtt75fd"
 [sub_resource type="CircleShape2D" id="CircleShape2D_wvp8x"]
 radius = 20.0
 
+[sub_resource type="Gradient" id="Gradient_dxffq"]
+offsets = PackedFloat32Array(0, 0.34666666, 0.73333335, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.25666898, 1, 0.70125294, 1, 0, 0.34305245, 0.64468336, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wvp8x"]
+gradient = SubResource("Gradient_dxffq")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="AbilityPickup" type="Node2D" unique_id=1743431874]
 z_index = 1
 script = ExtResource("1_xxigd")
-type = null
 
 [node name="AbilitySprite" type="Sprite2D" parent="." unique_id=949315941]
 unique_name_in_owner = true
@@ -277,3 +289,10 @@ metadata/_custom_type_script = "uid://ptbycb4ueu2v"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Breakable/DamageArea" unique_id=295113527]
 visible = false
 shape = SubResource("CircleShape2D_wvp8x")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=548405407]
+energy = 0.75
+texture = SubResource("GradientTexture2D_wvp8x")
+script = ExtResource("8_q7t65")
+flicker_intensity = 0.2
+flicker_frequency = 0.1

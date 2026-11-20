@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://ptbycb4ueu2v" path="res://general/scripts/damage_area.gd" id="4_2ui2u"]
 [ext_resource type="AudioStream" uid="uid://b41bkb46v4knk" path="res://enemies/slime/slime_hit.wav" id="5_u2l51"]
 [ext_resource type="Script" uid="uid://dskcl5k0ayyfv" path="res://enemies/scripts/edge_detector.gd" id="7_bkm6f"]
+[ext_resource type="Script" uid="uid://dpgocncx1onug" path="res://general/scripts/damage_modulate.gd" id="8_5ctnu"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bkm6f"]
 radius = 8.0
@@ -97,6 +98,7 @@ size = Vector2(26, 16)
 collision_layer = 0
 collision_mask = 3
 script = ExtResource("1_sv735")
+health = 2.0
 death_sound = ExtResource("2_2ui2u")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1760103391]
@@ -144,3 +146,7 @@ position = Vector2(7, 0)
 target_position = Vector2(0, 8)
 script = ExtResource("7_bkm6f")
 metadata/_custom_type_script = "uid://dskcl5k0ayyfv"
+
+[node name="DamageModulate" type="Node" parent="." unique_id=306187009]
+script = ExtResource("8_5ctnu")
+metadata/_custom_type_script = "uid://dpgocncx1onug"
