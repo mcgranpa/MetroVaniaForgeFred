@@ -41,7 +41,10 @@ func transition_scene( new_scene : String, target_area : String, player_offset :
 	
 	new_scene_ready.emit( target_area, player_offset )
 	
-	await get_tree().process_frame
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	await get_tree().physics_frame
 	await fade_screen( Vector2.ZERO, -fade_pos )
 	
 	fade.visible = false

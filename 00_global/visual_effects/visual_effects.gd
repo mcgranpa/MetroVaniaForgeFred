@@ -12,6 +12,14 @@ signal camera_shook( strength : float )
 func _ready() -> void:
 	var init_settings : HitParticleSettings = HitParticleSettings.new()
 	hit_particles( Vector2( -100, -100 ), Vector2.LEFT, init_settings )
+	SceneManager.scene_entered.connect( _on_scene_entered )
+	pass
+
+
+
+func _on_scene_entered( _uid : String) -> void:
+	for c in get_children():
+		c.queue_free()
 	pass
 
 
@@ -53,4 +61,11 @@ func hit_particles( pos : Vector2, dir : Vector2, settings : HitParticleSettings
 
 func camera_shake( strength : float = 1.0 ) -> void:
 	camera_shook.emit( strength )
+	pass
+
+
+func hit_stop( duration : float = 0.1 ) -> void:
+	Engine.time_scale = 0.05
+	await get_tree().create_timer( duration, true, false, true ).timeout
+	Engine.time_scale = 1.0
 	pass

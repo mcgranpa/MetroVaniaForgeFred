@@ -29,9 +29,7 @@ func _ready() -> void:
 	for t in boss_tilemaps:
 		t.enabled = false
 	
-	if trigger_area:
-		trigger_area.set_collision_mask_value( 5, true )
-		trigger_area.body_entered.connect( _on_body_entered )
+	
 	
 	if reward:
 		reward.process_mode = Node.PROCESS_MODE_DISABLED
@@ -39,6 +37,11 @@ func _ready() -> void:
 	
 	if SaveManager.persistent_data.get_or_add( unique_name(), "" ) == "defeated":
 		queue_free()
+	
+	if trigger_area:
+		await SceneManager.load_scene_finished
+		trigger_area.set_collision_mask_value( 5, true )
+		trigger_area.body_entered.connect( _on_body_entered )
 	
 	pass
 

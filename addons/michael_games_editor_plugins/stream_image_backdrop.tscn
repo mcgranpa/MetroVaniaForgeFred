@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://bedx8njb5si7b"]
+[gd_scene format=3 uid="uid://bedx8njb5si7b"]
 
 [ext_resource type="Script" uid="uid://bavc6b2xl7quc" path="res://addons/michael_games_editor_plugins/stream_image_backdrop.gd" id="1_laiv6"]
 
@@ -12,7 +12,7 @@ fill = 1
 fill_from = Vector2(0.5, 1)
 fill_to = Vector2(0.5, 0)
 
-[node name="Michael" type="Control"]
+[node name="Michael" type="Control" unique_id=1868419395]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,11 +21,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_laiv6")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=1334683984]
 one_shot = true
 ignore_time_scale = true
 
-[node name="Control3" type="Control" parent="."]
+[node name="Control3" type="Control" parent="." unique_id=1172067910]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -36,7 +36,7 @@ offset_right = -16.0
 offset_bottom = -19.0
 grow_vertical = 0
 
-[node name="ShortcutStack" type="VBoxContainer" parent="Control3"]
+[node name="ShortcutStack" type="VBoxContainer" parent="Control3" unique_id=51633861]
 unique_name_in_owner = true
 z_index = 100
 layout_mode = 1
@@ -53,7 +53,7 @@ mouse_filter = 2
 theme_override_constants/separation = 20
 alignment = 2
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=127165067]
 clip_contents = true
 layout_mode = 1
 anchors_preset = 15
@@ -62,7 +62,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="Control"]
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1392001695]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

@@ -105,7 +105,7 @@ shape = SubResource("CircleShape2D_qf6s6")
 collision_layer = 0
 collision_mask = 19
 script = ExtResource("5_aqwrc")
-damage = 10.0
+damage = 3.0
 metadata/_custom_type_script = "uid://dsybrsdmt85s7"
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="HazardArea" unique_id=735999855]

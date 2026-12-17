@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://b5h7m6ap8g7s2"]
+[gd_scene format=3 uid="uid://b5h7m6ap8g7s2"]
 
 [ext_resource type="Script" uid="uid://ckfhdkmhlmwno" path="res://general/save_point/save_point.gd" id="1_5y7y7"]
 [ext_resource type="Texture2D" uid="uid://x8vij5wvobi" path="res://general/save_point/save_point.png" id="1_a0gwv"]
@@ -104,32 +104,32 @@ _data = {
 &"game_saved": SubResource("Animation_f82ql")
 }
 
-[node name="SavePoint" type="Node2D"]
+[node name="SavePoint" type="Node2D" unique_id=278191561]
 script = ExtResource("1_5y7y7")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=536577762]
 position = Vector2(0, -26)
 texture = ExtResource("1_a0gwv")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1819169846]
 collision_layer = 0
 collision_mask = 16
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=436823072]
 position = Vector2(0, -26)
 shape = SubResource("RectangleShape2D_f82ql")
 debug_color = Color(0.7019608, 0, 0.5764706, 0)
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=652079276]
 position = Vector2(0, 7)
 color = Color(1, 0.44738787, 0.77625364, 1)
 texture = SubResource("GradientTexture2D_5y7y7")
 
-[node name="Node2D" type="Node2D" parent="."]
+[node name="Node2D" type="Node2D" parent="." unique_id=348868307]
 position = Vector2(0, -56)
 
-[node name="Label" type="Label" parent="Node2D"]
+[node name="Label" type="Label" parent="Node2D" unique_id=2015569130]
 visible = false
 offset_left = -77.0
 offset_top = -16.0
@@ -142,7 +142,5 @@ theme_override_fonts/font = ExtResource("2_f82ql")
 text = "Game Saved"
 horizontal_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D"]
-libraries = {
-&"": SubResource("AnimationLibrary_8soah")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D" unique_id=1067502664]
+libraries/ = SubResource("AnimationLibrary_8soah")

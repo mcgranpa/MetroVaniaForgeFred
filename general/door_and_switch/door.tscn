@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bgxd8vlj0xdfp"]
+[gd_scene format=3 uid="uid://bgxd8vlj0xdfp"]
 
 [ext_resource type="Texture2D" uid="uid://dxbf7vjsuxp6a" path="res://general/door_and_switch/door_and_switch.png" id="1_ar1bk"]
 [ext_resource type="Script" uid="uid://dcoagcjikam84" path="res://general/door_and_switch/door.gd" id="1_wis3y"]
@@ -174,18 +174,18 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ar1bk"]
 size = Vector2(30, 101)
 
-[node name="Door" type="Node2D"]
+[node name="Door" type="Node2D" unique_id=1880788032]
 process_mode = 3
 script = ExtResource("1_wis3y")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1415913753]
 position = Vector2(0, 15)
 texture = ExtResource("1_ar1bk")
 vframes = 3
 frame = 1
 region_rect = Rect2(0, 32, 32, 21)
 
-[node name="NinePatchRect" type="NinePatchRect" parent="."]
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1394702256]
 z_index = 2
 offset_left = -16.0
 offset_top = -105.0
@@ -198,16 +198,14 @@ patch_margin_top = 15
 patch_margin_bottom = 6
 axis_stretch_horizontal = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_ut10y")
-}
-autoplay = "closed"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1119860661]
+libraries/ = SubResource("AnimationLibrary_ut10y")
+autoplay = &"closed"
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2011637985]
 z_index = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1984791164]
 position = Vector2(0, -43.5)
 shape = SubResource("RectangleShape2D_ar1bk")

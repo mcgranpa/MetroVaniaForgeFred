@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dniwwljfut8d"]
+[gd_scene format=3 uid="uid://dniwwljfut8d"]
 
 [ext_resource type="Script" uid="uid://3jcw0bumjb4f" path="res://addons/michael_games_editor_plugins/juice_notifs.gd" id="1_shweo"]
 [ext_resource type="FontFile" uid="uid://brgumcgqqwy6" path="res://addons/michael_games_editor_plugins/assets/fonts/Oswald-VariableFont_wght.ttf" id="2_mitp7"]
@@ -97,7 +97,7 @@ _data = {
 &"show_notification": SubResource("Animation_5lo83")
 }
 
-[node name="JuiceNotifs" type="Control"]
+[node name="JuiceNotifs" type="Control" unique_id=1965327877]
 modulate = Color(1, 0.846, 0.434, 1)
 custom_minimum_size = Vector2(300, 300)
 layout_mode = 3
@@ -112,7 +112,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_shweo")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1626866729]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -125,7 +125,7 @@ grow_horizontal = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_v4m20")
 
-[node name="Label" type="Label" parent="PanelContainer"]
+[node name="Label" type="Label" parent="PanelContainer" unique_id=1509299907]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_mitp7")
@@ -134,8 +134,6 @@ text = "script: ShortcutLabel : res://addons/michael_games_editor_plugins/shortc
 horizontal_alignment = 1
 uppercase = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_mkack")
-}
-autoplay = "default"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1159801893]
+libraries/ = SubResource("AnimationLibrary_mkack")
+autoplay = &"default"

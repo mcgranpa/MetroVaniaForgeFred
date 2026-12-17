@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://1n5lkptfbcul"]
+[gd_scene format=3 uid="uid://1n5lkptfbcul"]
 
 [sub_resource type="Gradient" id="Gradient_qjkh3"]
 offsets = PackedFloat32Array(0.46666667, 1)
@@ -20,11 +20,11 @@ gradient = SubResource("Gradient_g6k8r")
 width = 12
 height = 1
 
-[node name="Debug jump Indicator" type="Node2D"]
+[node name="Debug jump Indicator" type="Node2D" unique_id=694334111]
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2048955207]
 texture = SubResource("GradientTexture2D_g6k8r")
 
-[node name="Sprite2D2" type="Sprite2D" parent="."]
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1698062867]
 self_modulate = Color(1, 1, 1, 0.6392157)
 texture = SubResource("GradientTexture2D_boad6")

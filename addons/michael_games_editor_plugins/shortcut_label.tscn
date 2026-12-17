@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bxcai6m5h2y1e"]
+[gd_scene format=3 uid="uid://bxcai6m5h2y1e"]
 
 [ext_resource type="Script" uid="uid://bk624dgiwd3ro" path="res://addons/michael_games_editor_plugins/shortcut_label.gd" id="1_idqwh"]
 [ext_resource type="FontFile" uid="uid://be1n6lth2hx0h" path="res://addons/michael_games_editor_plugins/assets/fonts/m6x11.ttf" id="2_ulv1c"]
@@ -134,9 +134,8 @@ _data = {
 &"show": SubResource("Animation_idqwh")
 }
 
-[node name="ShortcutLabel" type="Control"]
+[node name="ShortcutLabel" type="Control" unique_id=280353600]
 custom_minimum_size = Vector2(0, 41)
-layout_direction = 3
 layout_mode = 3
 anchors_preset = 1
 anchor_left = 1.0
@@ -144,24 +143,25 @@ anchor_right = 1.0
 offset_bottom = 41.0
 grow_horizontal = 0
 size_flags_horizontal = 8
+layout_direction = 3
 script = ExtResource("1_idqwh")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=243875105]
 wait_time = 2.0
 one_shot = true
 autostart = true
 
-[node name="ShortcutLabel" type="PanelContainer" parent="."]
+[node name="ShortcutLabel" type="PanelContainer" parent="." unique_id=1397952492]
 process_mode = 3
 custom_minimum_size = Vector2(36, 41)
-layout_direction = 3
 layout_mode = 1
 offset_right = 190.0
 offset_bottom = 41.0
 size_flags_horizontal = 8
+layout_direction = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_wvws0")
 
-[node name="ShortcutLabel" type="Label" parent="ShortcutLabel"]
+[node name="ShortcutLabel" type="Label" parent="ShortcutLabel" unique_id=552109482]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 1
@@ -175,16 +175,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 uppercase = true
 
-[node name="TextureRect" type="TextureRect" parent="ShortcutLabel"]
+[node name="TextureRect" type="TextureRect" parent="ShortcutLabel" unique_id=444538949]
 layout_mode = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_ulv1c")
-}
-autoplay = "show"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=290415106]
+libraries/ = SubResource("AnimationLibrary_ulv1c")
+autoplay = &"show"
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1356062847]
 modulate = Color(0.886275, 0.768627, 0.682353, 1)
 layout_mode = 0
 offset_left = -140.0

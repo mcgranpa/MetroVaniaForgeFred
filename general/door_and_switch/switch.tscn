@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://rd6jq2thih50"]
+[gd_scene format=3 uid="uid://rd6jq2thih50"]
 
 [ext_resource type="Script" uid="uid://calpg8w2xwjrh" path="res://general/door_and_switch/switch.gd" id="1_0i5xb"]
 [ext_resource type="Texture2D" uid="uid://dxbf7vjsuxp6a" path="res://general/door_and_switch/door_and_switch.png" id="1_fk3tc"]
@@ -6,21 +6,21 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fk3tc"]
 size = Vector2(32, 26)
 
-[node name="Switch" type="Node2D"]
+[node name="Switch" type="Node2D" unique_id=1391441247]
 script = ExtResource("1_0i5xb")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=5986991]
 position = Vector2(0, -16)
 texture = ExtResource("1_fk3tc")
 vframes = 3
 frame = 2
 region_rect = Rect2(0, 32, 32, 21)
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=289535061]
 collision_layer = 0
 collision_mask = 16
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=302942081]
 position = Vector2(0, -13)
 shape = SubResource("RectangleShape2D_fk3tc")

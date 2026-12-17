@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://uqogtk7q00he"]
+[gd_scene format=3 uid="uid://uqogtk7q00he"]
 
 [ext_resource type="Script" uid="uid://7kgvmvfhnacx" path="res://addons/michael_games_editor_plugins/juice_my_editor_node.gd" id="1_lggn6"]
 
-[node name="JuiceMyEditor" type="Control"]
+[node name="JuiceMyEditor" type="Control" unique_id=1425376157]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2

@@ -50,6 +50,11 @@ var gold : int = 0 :
 		gold = value
 		Messages.gold_changed.emit( gold )
 
+var attack_damage : float = 1.0:
+	set( value ):
+		attack_damage = value
+		attack_area.damage = value
+
 var dash : bool = false
 var dash_count : int = 0
 var double_jump : bool = false
@@ -79,6 +84,10 @@ func _ready() -> void:
 	damage_area.damage_taken.connect( _on_damage_taken )
 	attack_area.damage_dealt.connect( _on_damage_dealt )
 	hp = max_hp
+	
+	SceneManager.load_scene_started.connect( _on_load_scene_started )
+	SceneManager.load_scene_finished.connect( _on_load_scene_finished )
+	
 	if OS.is_debug_build():
 		if test_all_abilities:
 			dash = true
@@ -221,6 +230,7 @@ func _on_damage_taken( a : AttackArea ) -> void:
 		return
 	hp -= a.damage
 	damage_taken.emit()
+	VisualEffects.hit_stop()
 	pass
 
 
@@ -248,3 +258,17 @@ func can_morph() -> bool:
 	if morph_roll == false or can_interact == true:
 		return false
 	return true
+
+
+
+func _on_load_scene_started() -> void:
+	set_collision_layer_value( 5, false )
+	pass
+
+
+
+func _on_load_scene_finished() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	set_collision_layer_value( 5, true )
+	pass

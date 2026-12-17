@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://28f38bmicoga"]
+[gd_scene format=3 uid="uid://28f38bmicoga"]
 
 [ext_resource type="Texture2D" uid="uid://bdfgu14350lk5" path="res://levels/tilesets/sprites/forgotten_forest_example_tileset.png" id="1_xxbgo"]
 
@@ -39,12 +39,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_72pnk")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 6.0
 }]
 
-[node name="Plant" type="AnimatedSprite2D"]
+[node name="Plant" type="AnimatedSprite2D" unique_id=1651654480]
 sprite_frames = SubResource("SpriteFrames_08onm")
 autoplay = "default"
 frame_progress = 0.749775

@@ -4,8 +4,12 @@ const AARGH = preload("uid://2nyikh1dnayc")
 
 @export var move_speed : float = 100
 @export var invulnerable_duration : float = 0.5
+@export var effect_delay : float = 0.05
+
 var time : float = 0.0
 var dir : float = 1.0
+var effect_time : float = 0.0
+
 @onready var damage_area: DamageArea = %DamageArea
 
 
@@ -20,9 +24,10 @@ func init() -> void:
 func enter() -> void:
 	player.animation_player.play( "take_damage" )
 	time = player.animation_player.current_animation_length
+	effect_time = 0.0
 	damage_area.make_invulnerable( invulnerable_duration )
 	Audio.play_spatial_sound( AARGH, player.global_position, false, true, 0.45 )
-	VisualEffects.camera_shake(2.0)
+	VisualEffects.camera_shake(5.0)
 	pass
 
 
@@ -43,6 +48,11 @@ func process( _delta: float ) -> PlayerState:
 		if player.hp <= 0:
 			return death
 		return idle
+	
+	effect_time -= _delta
+	if effect_time < 0:
+		effect_time = effect_delay
+		player.sprite.ghost( Color( 3.0, 0, 0, 1.0 ), Color( 0.5, 0, 0, 0.0 ) )
 	return null
 
 

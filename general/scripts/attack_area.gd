@@ -24,6 +24,7 @@ func _on_body_entered( body : Node2D ) -> void:
 		VisualEffects.hit_dust( pos )
 		var _dir : Vector2 = global_position.direction_to( body.global_position )
 		damage_dealt.emit( _dir )
+		print("damage dealt: ", damage)
 	pass
 
 

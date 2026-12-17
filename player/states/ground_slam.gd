@@ -31,6 +31,7 @@ func enter() -> void:
 	Audio.play_spatial_sound( DASH_AUDIO, player.global_position, false, true, 0.75 )
 	damage_area.start_invulnerable()
 	ground_slam_attack_area.set_active()
+	ground_slam_attack_area.damage_dealt.connect( _on_damage_dealt )
 	pass
 
 
@@ -40,8 +41,9 @@ func exit() -> void:
 	VisualEffects.land_dust( player.global_position )
 	VisualEffects.hit_dust( player.global_position )
 	Audio.play_spatial_sound( BOOM_AUDIO, player.global_position, false, true, 1.0 )
-	damage_area.end_invulnerable()
+	damage_area.end_invulnerable( 0.5 )
 	ground_slam_attack_area.set_active( false )
+	ground_slam_attack_area.damage_dealt.disconnect( _on_damage_dealt )
 	pass
 
 
@@ -95,3 +97,9 @@ func check_collisions( _delta : float ) -> bool:
 			
 		return true
 	return false
+
+
+
+func _on_damage_dealt( _dir : Vector2 ) -> void:
+	player.change_state.call_deferred( jump )
+	pass

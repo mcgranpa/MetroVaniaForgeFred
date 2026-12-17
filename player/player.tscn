@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://c4vi8yp8557x1" path="res://player/states/ball.gd" id="12_s7qer"]
 [ext_resource type="Script" uid="uid://boms7h4yk66ua" path="res://player/scripts/player_sprite.gd" id="12_x7c3f"]
 [ext_resource type="Script" uid="uid://ptbycb4ueu2v" path="res://general/scripts/damage_area.gd" id="14_kb6p2"]
+[ext_resource type="Script" uid="uid://dpgocncx1onug" path="res://general/scripts/damage_modulate.gd" id="21_x7c3f"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_boad6"]
 radius = 8.0
@@ -408,6 +409,7 @@ script = ExtResource("7_yllr7")
 [node name="TakeDamage" type="Node" parent="States" unique_id=258740209]
 unique_name_in_owner = true
 script = ExtResource("8_wodsf")
+effect_delay = 0.1
 
 [node name="Death" type="Node" parent="States" unique_id=1344711798]
 unique_name_in_owner = true
@@ -581,3 +583,8 @@ exclude_parent = false
 target_position = Vector2(0, 6)
 collision_mask = 3
 hit_from_inside = true
+
+[node name="DamageModulate" type="Node" parent="." unique_id=1574086182]
+script = ExtResource("21_x7c3f")
+color = Color(1.8247963, 1.8247963, 1.8247963, 1)
+metadata/_custom_type_script = "uid://dpgocncx1onug"

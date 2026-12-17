@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://c0rl1tb0m8osm"]
+[gd_scene format=3 uid="uid://c0rl1tb0m8osm"]
 
 [ext_resource type="Script" uid="uid://dsrr2bqiqlu0w" path="res://pause_menu/scripts/map_node.gd" id="1_j1ovi"]
 
-[node name="MapNode" type="Control"]
+[node name="MapNode" type="Control" unique_id=754510368]
 custom_minimum_size = Vector2(12, 6)
 layout_mode = 3
 anchors_preset = 0
@@ -10,41 +10,45 @@ offset_right = 12.0
 offset_bottom = 6.0
 script = ExtResource("1_j1ovi")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1787884361]
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 
-[node name="ColorRect2" type="ColorRect" parent="."]
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1401803182]
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -1.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="ColorRect3" type="ColorRect" parent="."]
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=639090517]
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
+offset_right = 1.0
 grow_vertical = 2
 
-[node name="ColorRect4" type="ColorRect" parent="."]
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=77327489]
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -1.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=2077982135]
 modulate = Color(1, 1, 1, 0.49803922)
 layout_mode = 0
 offset_left = 1.9999999
@@ -54,7 +58,7 @@ offset_bottom = 17.0
 scale = Vector2(0.1, 0.1)
 text = "level name"
 
-[node name="TransitionBlocks" type="Control" parent="."]
+[node name="TransitionBlocks" type="Control" parent="." unique_id=633901338]
 unique_name_in_owner = true
 modulate = Color(0, 0, 0, 1)
 layout_mode = 1
